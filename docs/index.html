@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRAS – דמו הפגישה בבר</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --c1:#ffd200; --c2:#0b2e8c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:'Heebo',sans-serif; color:#eee; min-height:100vh; overflow-x:hidden;
+    background:#0a0705;
+  }
+  #world {
+    min-height:100vh; position:relative;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,170,60,.35), transparent 55%),
+      radial-gradient(ellipse at 15% 30%, rgba(255,120,40,.18), transparent 40%),
+      radial-gradient(ellipse at 85% 30%, rgba(255,120,40,.18), transparent 40%),
+      linear-gradient(180deg,#1b120c 0%,#0d0907 60%,#050302 100%);
+    transition:transform .08s ease-out;
+  }
+  #world::before { /* smoke */
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(circle at 30% 60%, rgba(200,200,200,.05), transparent 30%),
+               radial-gradient(circle at 70% 40%, rgba(200,200,200,.05), transparent 30%);
+    animation:smoke 14s ease-in-out infinite alternate;
+  }
+  @keyframes smoke { to { transform:translateX(40px) scale(1.1); } }
+  .bar-counter {
+    position:absolute; bottom:0; left:0; right:0; height:22vh;
+    background:linear-gradient(180deg,#3a2414,#1c1009); border-top:6px solid #5a371d;
+    box-shadow:0 -10px 40px rgba(0,0,0,.7);
+  }
+  .bottles { position:absolute; top:12vh; left:0; right:0; display:flex; justify-content:center; gap:14px; opacity:.55; }
+  .bottle { width:16px; border-radius:6px 6px 3px 3px; background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(120,60,10,.7)); }
+  .scarf {
+    position:absolute; top:4vh; left:50%; transform:translateX(-50%) rotate(-2deg);
+    padding:8px 40px; font-weight:900; letter-spacing:6px; font-size:20px;
+    background:repeating-linear-gradient(90deg,var(--c1) 0 40px,var(--c2) 40px 80px);
+    color:#fff; text-shadow:0 2px 4px #000; border-radius:4px; box-shadow:0 6px 20px rgba(0,0,0,.6);
+    white-space:nowrap;
+  }
+
+  .screen { display:none; position:relative; z-index:2; min-height:100vh; padding:24px; }
+  .screen.active { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+
+  h1 { font-size:clamp(56px,12vw,140px); font-weight:900; letter-spacing:8px; line-height:1;
+       background:linear-gradient(180deg,#fff,#ff4b2b); -webkit-background-clip:text; color:transparent;
+       text-shadow:0 0 60px rgba(255,75,43,.35); }
+  .sub { opacity:.8; margin:14px 0 36px; font-size:18px; text-align:center; }
+  .btn {
+    background:#ff4b2b; color:#fff; border:none; padding:14px 34px; font:700 18px 'Heebo';
+    border-radius:10px; cursor:pointer; transition:.15s; box-shadow:0 6px 0 #a3230f;
+  }
+  .btn:hover { transform:translateY(-2px); }
+  .btn:active { transform:translateY(3px); box-shadow:0 2px 0 #a3230f; }
+  .ghost { background:rgba(255,255,255,.08); box-shadow:none; border:1px solid rgba(255,255,255,.2); }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; width:min(920px,100%); }
+  .team {
+    padding:20px 14px; border-radius:14px; cursor:pointer; text-align:center; transition:.2s;
+    border:2px solid transparent; position:relative; overflow:hidden; background:#151515;
+  }
+  .team:hover { transform:translateY(-4px) scale(1.02); border-color:#fff; }
+  .team .stripe { position:absolute; inset:0 0 auto 0; height:8px; }
+  .team b { display:block; font-size:20px; margin-top:6px; }
+  .team small { opacity:.7; display:block; margin-top:4px; }
+  .region { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+  .region .team { width:220px; }
+
+  /* bar scene */
+  #bar { justify-content:flex-end !important; padding-bottom:4vh; }
+  .boss {
+    position:absolute; bottom:22vh; left:50%; transform:translateX(-50%);
+    width:180px; height:260px; filter:drop-shadow(0 20px 30px rgba(0,0,0,.8));
+  }
+  .boss .head { width:90px; height:110px; margin:0 auto; border-radius:45% 45% 40% 40%;
+    background:radial-gradient(circle at 40% 35%,#c58f68,#6b4128 75%); position:relative; }
+  .boss .head::after { content:''; position:absolute; top:-8px; left:6px; right:6px; height:40px;
+    border-radius:50% 50% 0 0; background:#1a1a1a; }
+  .boss .cap { position:absolute; top:-14px; left:-6px; right:-6px; height:28px; border-radius:40px 40px 6px 6px; background:var(--c2); z-index:1; }
+  .boss .body { width:180px; height:150px; margin-top:-6px; border-radius:60px 60px 0 0;
+    background:linear-gradient(180deg,#151515,#0a0a0a); position:relative; overflow:hidden; }
+  .boss .body::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:70px; height:150px; background:repeating-linear-gradient(0deg,var(--c1) 0 18px,var(--c2) 18px 36px); }
+  .boss.talk .head { animation:nod .5s ease-in-out infinite alternate; }
+  @keyframes nod { to { transform:rotate(2deg) translateY(2px); } }
+
+  .dialog {
+    width:min(820px,100%); background:rgba(10,8,6,.88); border:1px solid rgba(255,210,0,.35);
+    border-radius:16px; padding:22px 26px; backdrop-filter:blur(6px); box-shadow:0 20px 60px rgba(0,0,0,.7);
+  }
+  .speaker { color:var(--c1); font-weight:900; font-size:15px; letter-spacing:2px; margin-bottom:6px; }
+  .line { font-size:21px; line-height:1.6; min-height:68px; }
+  .answers { margin-top:16px; display:flex; flex-direction:column; gap:8px; }
+  .choice {
+    text-align:right; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15); color:#eee;
+    padding:12px 16px; border-radius:10px; font:400 17px 'Heebo'; cursor:pointer; transition:.15s;
+  }
+  .choice:hover { background:rgba(255,210,0,.15); border-color:var(--c1); }
+  .row { display:flex; gap:10px; }
+  .row input {
+    flex:1; padding:12px 16px; border-radius:10px; border:1px solid rgba(255,255,255,.25);
+    background:rgba(0,0,0,.5); color:#fff; font:400 18px 'Heebo';
+  }
+  .err { color:#ff6b6b; font-size:14px; margin-top:6px; min-height:18px; }
+
+  .profile {
+    position:fixed; top:16px; left:16px; z-index:5; width:230px; background:rgba(0,0,0,.7);
+    border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:14px; font-size:14px; display:none;
+  }
+  .profile h3 { font-size:13px; letter-spacing:2px; opacity:.6; margin-bottom:8px; }
+  .profile div { display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px dashed rgba(255,255,255,.08); }
+  .profile span:last-child { font-weight:700; }
+  .rep { color:#7CFC00; }
+  .toast { position:fixed; top:20px; right:50%; transform:translateX(50%); background:#111; border:1px solid var(--c1);
+    padding:8px 18px; border-radius:30px; font-weight:700; z-index:9; opacity:0; transition:.3s; }
+  .toast.show { opacity:1; top:30px; }
+  .sound { position:fixed; bottom:16px; left:16px; z-index:9; }
+
+  .card {
+    width:min(420px,100%); border-radius:18px; padding:26px; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#111,#222); border:2px solid var(--c1); box-shadow:0 30px 80px rgba(0,0,0,.8);
+  }
+  .card::before { content:''; position:absolute; inset:0 0 auto 0; height:14px;
+    background:repeating-linear-gradient(90deg,var(--c1) 0 30px,var(--c2) 30px 60px); }
+  .card h2 { margin-top:10px; font-size:30px; font-weight:900; }
+  .card .grp { color:var(--c1); font-weight:700; margin-bottom:14px; }
+  .card div.f { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.08); }
+  .note { margin-top:22px; opacity:.6; font-size:14px; text-align:center; max-width:560px; }
+</style>
+</head>
+<body>
+<div id="world">
+  <div class="scarf" id="scarf">ULTRAS</div>
+  <div class="bottles" id="bottles"></div>
+  <div class="bar-counter"></div>
+
+  <!-- start -->
+  <section class="screen active" id="start">
+    <h1>ULTRAS</h1>
+    <p class="sub">דמו – הפגישה הראשונה בבר של הארגון.<br>(בגרסה המלאה ב-Unreal הכל יהיה בתלת-מימד מציאותי)</p>
+    <button class="btn" onclick="go('region')">התחל ▶</button>
+  </section>
+
+  <!-- region -->
+  <section class="screen" id="region">
+    <p class="sub" style="font-size:26px;font-weight:700">איפה הסיפור שלך מתחיל?</p>
+    <div class="region">
+      <div class="team" onclick="pickRegion('Israel')"><div class="stripe" style="background:#0038b8"></div><b>🇮🇱 בארץ</b><small>גדלת ביציע מגיל קטן</small></div>
+      <div class="team" onclick="pickRegion('Abroad')"><div class="stripe" style="background:#888"></div><b>✈️ בחו"ל</b><small>חוזר לארץ אחרי שנים באירופה</small></div>
+    </div>
+  </section>
+
+  <!-- team -->
+  <section class="screen" id="teams">
+    <p class="sub" style="font-size:26px;font-weight:700">לאיזה ארגון אתה הולך?</p>
+    <div class="grid" id="teamGrid"></div>
+  </section>
+
+  <!-- bar -->
+  <section class="screen" id="bar">
+    <div class="boss" id="boss"><div class="head"><div class="cap"></div></div><div class="body"></div></div>
+    <div class="dialog">
+      <div class="speaker" id="speaker"></div>
+      <div class="line" id="line"></div>
+      <div class="answers" id="answers"></div>
+      <div class="err" id="err"></div>
+    </div>
+  </section>
+
+  <!-- end -->
+  <section class="screen" id="end">
+    <p class="sub" style="font-size:22px">🎉 נכנסת לארגון</p>
+    <div class="card" id="card"></div>
+    <p class="note">השלב הבא בפיתוח: עורך בגדים ← יום משחק (תפילין, צעדה, בידוק) ← היציע עם התוף.</p>
+    <button class="btn ghost" style="margin-top:16px" onclick="location.reload()">שחק שוב ↺</button>
+  </section>
+</div>
+
+<div class="profile" id="profile"></div>
+<div class="toast" id="toast"></div>
+<button class="btn ghost sound" id="soundBtn" onclick="toggleSound()">🔇 תוף</button>
+
+<script>
+/* ===== data (same as Content/Data/*.json in the Unreal project) ===== */
+const TEAMS = {
+  maccabi_tlv:     { name:'מכבי תל אביב',  city:'תל אביב', stadium:'בלומפילד', group:'גדוד הצהוב',     bar:'בר הנמל',          c1:'#ffd200', c2:'#0b2e8c', bpm:124 },
+  hapoel_tlv:      { name:'הפועל תל אביב', city:'תל אביב', stadium:'בלומפילד', group:'חזית האדום',     bar:'הפאב ביפו',        c1:'#d90000', c2:'#ffffff', bpm:128 },
+  beitar_jlm:      { name:'בית"ר ירושלים', city:'ירושלים', stadium:'טדי',       group:'שבט הצהוב-שחור', bar:'הבר בשוק',         c1:'#ffd900', c2:'#111111', bpm:120 },
+  maccabi_haifa:   { name:'מכבי חיפה',     city:'חיפה',    stadium:'סמי עופר',  group:'ירוקי הכרמל',    bar:'הבר בהדר',         c1:'#00803a', c2:'#ffffff', bpm:126 },
+  hapoel_beersheva:{ name:'הפועל באר שבע', city:'באר שבע', stadium:'טרנר',      group:'מחנה הדרום',     bar:'הבר בעיר העתיקה',  c1:'#d90000', c2:'#ffffff', bpm:130 },
+  hapoel_jlm:      { name:'הפועל ירושלים', city:'ירושלים', stadium:'טדי',       group:'אדומי קטמון',    bar:'הבר בקטמונים',     c1:'#cc0000', c2:'#111111', bpm:122 },
+  bnei_sakhnin:    { name:'בני סכנין',     city:'סכנין',   stadium:'דוחה',      group:'גדוד הגליל',     bar:'בית הקפה במרכז',   c1:'#cc0000', c2:'#ffffff', bpm:118 },
+};
+const ROLES = { Drums:'תופים 🥁', Flags:'דגלים ובאנרים 🚩', March:'צעדה 📣', Graffiti:'גרפיטי 🎨', Social:'רשתות 📱' };
+const RANKS = [[0,'אוהד חדש'],[100,'צעיר בארגון'],[300,'מתופף / דגלן'],[700,'קאפו'],[1500,'ראש ארגון']];
+
+const D = {
+  Intro_01:{ line:'שקט! תורידו את המוזיקה... מי זה החדש שעומד בדלת? תתקרב, לא נושכים. בינתיים.', next:'Ask_Name' },
+  Ask_Name:{ line:'אז איך קוראים לך, אחי?', input:'text', field:'name', next:'React_Name' },
+  React_Name:{ line:'{Name}... לא שמעתי עליך. עוד לא.', next:'Ask_Age' },
+  Ask_Age:{ line:'בן כמה אתה? ואל תשקר לי, אני רואה תעודות זהות בעיניים.', input:'number', field:'age', next:'Ask_Origin' },
+  Ask_Origin:{ line:'מאיפה המשפחה שלך במקור?', field:'origin', choices:[
+    ['מרוקו','Ask_Hometown',{v:'מרוקו'}],['עיראק','Ask_Hometown',{v:'עיראק'}],['תימן','Ask_Hometown',{v:'תימן'}],
+    ['רוסיה / אוקראינה','Ask_Hometown',{v:'רוסיה / אוקראינה'}],['אתיופיה','Ask_Hometown',{v:'אתיופיה'}],
+    ['פרס','Ask_Hometown',{v:'פרס'}],['פולין / רומניה','Ask_Hometown',{v:'פולין / רומניה'}],['משהו אחר, אני אגיד לך','Origin_Custom',{}] ]},
+  Origin_Custom:{ line:'נו, דבר.', input:'text', field:'origin', next:'Ask_Hometown' },
+  Ask_Hometown:{ line:'ואיפה אתה גר? איזה עיר, איזה שכונה?', input:'text', field:'hometown', next:'Loyalty_Test' },
+  Loyalty_Test:{ line:'{Hometown}, אה? טוב. שאלה אחת, ותחשוב לפני שאתה עונה: מה אתה מוכן לתת ל{Group}?', choices:[
+    ['כל שבת. בית וחוץ. גשם, שרב, לא משנה.','Loyalty_Good',{rep:20}],
+    ['באתי בשביל האווירה, נראה איך ילך.','Loyalty_Weak',{rep:-5}],
+    ['בשביל הקבוצה אני מוכן להכל.','Loyalty_Wild',{rep:10}] ]},
+  Loyalty_Good:{ line:'זאת התשובה. אנשים כמוך מחזיקים יציע.', next:'Assign_Role' },
+  Loyalty_Weak:{ line:'אווירה... פה זה לא מסיבה, אחי. אבל בסדר, נראה מה אתה שווה.', next:'Assign_Role' },
+  Loyalty_Wild:{ line:'להכל? תזהר עם המילה הזאת. המשטרה אוהבת אנשים שמוכנים להכל.', next:'Assign_Role' },
+  Assign_Role:{ line:'כל אחד פה עושה משהו. אין פה אנשים שרק באים לראות. מה אתה יודע לעשות?', choices:[
+    ['תופים. יש לי קצב בדם.','Role_Ack',{role:'Drums',rep:5}],
+    ['דגלים ובאנרים. אני יודע לצייר.','Role_Ack',{role:'Flags',rep:5}],
+    ['לארגן את הצעדה ולהביא אנשים.','Role_Ack',{role:'March',rep:5}],
+    ['גרפיטי. העיר תדע מי אנחנו.','Role_Ack',{role:'Graffiti',rep:5}],
+    ['רשתות. אני אשרוף להם את האינסטגרם.','Role_Ack',{role:'Social',rep:5}] ]},
+  Role_Ack:{ line:'יופי. שבת, משחק בית. נפגשים פה בעשר בבוקר, משם צועדים ביחד. מי שמאחר לא קיים.', next:'Outro' },
+  Outro:{ line:'ו{Name}... מה שקורה ב{Bar} נשאר ב{Bar}. ברוך הבא ל{Group}.', next:null },
+};
+
+/* ===== state ===== */
+const P = { region:null, team:null, name:'', age:null, origin:'', hometown:'', role:null, rep:0 };
+const $ = id => document.getElementById(id);
+
+function go(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); }
+function pickRegion(r){ P.region=r; buildTeams(); go('teams'); }
+
+function buildTeams(){
+  $('teamGrid').innerHTML = Object.entries(TEAMS).map(([id,t])=>
+    `<div class="team" onclick="pickTeam('${id}')">
+       <div class="stripe" style="background:linear-gradient(90deg,${t.c1} 50%,${t.c2} 50%)"></div>
+       <b>${t.name}</b><small>${t.group} · ${t.stadium}</small></div>`).join('');
+}
+function pickTeam(id){
+  P.team=id; const t=TEAMS[id];
+  document.documentElement.style.setProperty('--c1',t.c1);
+  document.documentElement.style.setProperty('--c2',t.c2==='#ffffff'?'#222':t.c2);
+  $('scarf').textContent = t.group;
+  startDrum(); go('bar'); $('profile').style.display='block'; show('Intro_01');
+}
+
+/* ===== dialogue ===== */
+function fmt(s){ const t=TEAMS[P.team];
+  return s.replace(/\{Name\}/g,P.name).replace(/\{Hometown\}/g,P.hometown).replace(/\{Group\}/g,t.group).replace(/\{Bar\}/g,t.bar); }
+
+let typer;
+function show(key){
+  if(!key){ finish(); return; }
+  const n=D[key]; $('speaker').textContent='הראש · '+TEAMS[P.team].bar; $('answers').innerHTML=''; $('err').textContent='';
+  const text=fmt(n.line); let i=0; clearInterval(typer); $('boss').classList.add('talk');
+  typer=setInterval(()=>{ $('line').textContent=text.slice(0,++i); if(i>=text.length){ clearInterval(typer); $('boss').classList.remove('talk'); answers(n); } },22);
+  $('line').onclick=()=>{ if(i<text.length){ i=text.length-1; } };
+}
+function answers(n){
+  const box=$('answers');
+  if(n.choices){
+    n.choices.forEach(([label,next,fx])=>{
+      const b=document.createElement('button'); b.className='choice'; b.textContent='› '+label;
+      b.onclick=()=>{ if(fx.v) P[n.field]=fx.v; if(fx.role) P.role=fx.role; if(fx.rep) addRep(fx.rep); render(); show(next); };
+      box.appendChild(b);
+    });
+  } else if(n.input){
+    box.innerHTML=`<div class="row"><input id="inp" type="${n.input==='number'?'number':'text'}" placeholder="${n.input==='number'?'גיל':'כתוב כאן...'}" autofocus><button class="btn" id="ok">שלח</button></div>`;
+    const submit=()=>{ const v=$('inp').value.trim();
+      if(!v){ $('err').textContent='הראש מחכה... תענה.'; return; }
+      if(n.input==='number'){ const a=+v; if(!(a>=14&&a<=70)){ $('err').textContent='בן '+v+'? אל תעבוד עליי. (14-70)'; return; } P.age=a; }
+      else P[n.field]=v;
+      render(); show(n.next); };
+    $('ok').onclick=submit; $('inp').onkeydown=e=>{ if(e.key==='Enter') submit(); }; $('inp').focus();
+  } else {
+    const b=document.createElement('button'); b.className='btn'; b.textContent=n.next?'המשך ◀':'סיים'; b.onclick=()=>show(n.next); box.appendChild(b);
+  }
+}
+function rank(){ let r=RANKS[0][1]; RANKS.forEach(([th,name])=>{ if(P.rep>=th) r=name; }); return r; }
+function addRep(x){ P.rep=Math.max(0,P.rep+x); toast((x>0?'+':'')+x+' כבוד'); }
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1400); }
+function render(){
+  const t=TEAMS[P.team]; const f=(k,v)=>`<div><span>${k}</span><span>${v||'—'}</span></div>`;
+  $('profile').innerHTML='<h3>הפרופיל שלך</h3>'+f('שם',P.name)+f('גיל',P.age)+f('מוצא',P.origin)+f('עיר',P.hometown)+
+    f('התחלה',P.region==='Israel'?'בארץ':'בחו"ל')+f('ארגון',t.group)+f('תפקיד',ROLES[P.role])+
+    `<div><span>כבוד</span><span class="rep">${P.rep}</span></div>`+f('דרגה',rank());
+}
+function finish(){
+  const t=TEAMS[P.team]; $('profile').style.display='none';
+  const f=(k,v)=>`<div class="f"><span>${k}</span><b>${v}</b></div>`;
+  $('card').innerHTML=`<h2>${P.name}</h2><div class="grp">${t.group} · ${t.name}</div>`+
+    f('גיל',P.age)+f('מוצא',P.origin)+f('עיר',P.hometown)+f('תפקיד',ROLES[P.role])+f('דרגה',rank())+f('כבוד',P.rep);
+  go('end');
+}
+
+/* ===== drum: Web Audio bass drum + camera shake on every beat ===== */
+let ctx=null, soundOn=false, drumTimer=null, nextBeat=0;
+function kick(time){
+  const o=ctx.createOscillator(), g=ctx.createGain();
+  o.frequency.setValueAtTime(140,time); o.frequency.exponentialRampToValueAtTime(40,time+.25);
+  g.gain.setValueAtTime(.9,time); g.gain.exponentialRampToValueAtTime(.001,time+.35);
+  o.connect(g).connect(ctx.destination); o.start(time); o.stop(time+.4);
+}
+function shake(){ const w=$('world'); w.style.transform=`translate(${(Math.random()-.5)*4}px,${2+Math.random()*2}px)`; setTimeout(()=>w.style.transform='',70); }
+function startDrum(){
+  if(drumTimer) return;
+  const bpm=TEAMS[P.team]?.bpm||120, spb=60/bpm;
+  if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
+  nextBeat=ctx.currentTime+.1; soundOn=true; $('soundBtn').textContent='🔊 תוף';
+  drumTimer=setInterval(()=>{
+    while(nextBeat<ctx.currentTime+.1){
+      const t=nextBeat; if(soundOn) kick(t);
+      setTimeout(()=>{ if(soundOn) shake(); }, Math.max(0,(t-ctx.currentTime)*1000));
+      nextBeat+=spb*2; // in the bar the drum is slow & far: every 2nd beat
+    }
+  },25);
+}
+function toggleSound(){
+  if(!drumTimer){ if(P.team) startDrum(); return; }
+  soundOn=!soundOn; $('soundBtn').textContent=soundOn?'🔊 תוף':'🔇 תוף';
+}
+
+/* bottles decoration */
+$('bottles').innerHTML=Array.from({length:18},(_,i)=>`<div class="bottle" style="height:${40+(i*37%30)}px"></div>`).join('');
+</script>
+</body>
+</html>
