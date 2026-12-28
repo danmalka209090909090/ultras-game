@@ -1,0 +1,18 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.5",
+	"Category": "",
+	"Description": "Ultras - realistic football fan story game",
+	"Modules": [
+		{
+			"Name": "UltrasGame",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [ "Engine", "UMG" ]
+		}
+	],
+	"Plugins": [
+		{ "Name": "MetaHuman", "Enabled": true },
+		{ "Name": "EnhancedInput", "Enabled": true }
+	]
+}

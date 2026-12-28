@@ -1,0 +1,161 @@
+[
+	{
+		"Name": "Intro_01",
+		"Speaker": "הראש",
+		"Line": "שקט! תורידו את המוזיקה... מי זה החדש שעומד בדלת? תתקרב, לא נושכים. בינתיים.",
+		"InputType": "None",
+		"ProfileField": "None",
+		"Choices": [],
+		"NextRow": "Ask_Name",
+		"NpcEmote": "LeanOnBar"
+	},
+	{
+		"Name": "Ask_Name",
+		"Speaker": "הראש",
+		"Line": "אז איך קוראים לך, אחי?",
+		"InputType": "Text",
+		"ProfileField": "Name",
+		"Choices": [],
+		"NextRow": "React_Name",
+		"NpcEmote": "Stare"
+	},
+	{
+		"Name": "React_Name",
+		"Speaker": "הראש",
+		"Line": "{Name}... לא שמעתי עליך. עוד לא.",
+		"InputType": "None",
+		"ProfileField": "None",
+		"Choices": [],
+		"NextRow": "Ask_Age",
+		"NpcEmote": "Sip"
+	},
+	{
+		"Name": "Ask_Age",
+		"Speaker": "הראש",
+		"Line": "בן כמה אתה? ואל תשקר לי, אני רואה תעודות זהות בעיניים.",
+		"InputType": "Number",
+		"ProfileField": "Age",
+		"Choices": [],
+		"NextRow": "Ask_Origin",
+		"NpcEmote": "Squint"
+	},
+	{
+		"Name": "Ask_Origin",
+		"Speaker": "הראש",
+		"Line": "מאיפה המשפחה שלך במקור?",
+		"InputType": "Choice",
+		"ProfileField": "Origin",
+		"Choices": [
+			{ "Text": "מרוקו", "NextRow": "Ask_Hometown", "GivesRole": "None", "ReputationDelta": 0, "ProfileValue": "מרוקו" },
+			{ "Text": "עיראק", "NextRow": "Ask_Hometown", "GivesRole": "None", "ReputationDelta": 0, "ProfileValue": "עיראק" },
+			{ "Text": "תימן", "NextRow": "Ask_Hometown", "GivesRole": "None", "ReputationDelta": 0, "ProfileValue": "תימן" },
+			{ "Text": "רוסיה / אוקראינה", "NextRow": "Ask_Hometown", "GivesRole": "None", "ReputationDelta": 0, "ProfileValue": "רוסיה / אוקראינה" },
+			{ "Text": "אתיופיה", "NextRow": "Ask_Hometown", "GivesRole": "None", "ReputationDelta": 0, "ProfileValue": "אתיופיה" },
+			{ "Text": "פרס", "NextRow": "Ask_Hometown", "GivesRole": "None", "ReputationDelta": 0, "ProfileValue": "פרס" },
+			{ "Text": "פולין / רומניה", "NextRow": "Ask_Hometown", "GivesRole": "None", "ReputationDelta": 0, "ProfileValue": "פולין / רומניה" },
+			{ "Text": "משהו אחר, אני אגיד לך", "NextRow": "Origin_Custom", "GivesRole": "None", "ReputationDelta": 0, "ProfileValue": "" }
+		],
+		"NextRow": "",
+		"NpcEmote": "None"
+	},
+	{
+		"Name": "Origin_Custom",
+		"Speaker": "הראש",
+		"Line": "נו, דבר.",
+		"InputType": "Text",
+		"ProfileField": "Origin",
+		"Choices": [],
+		"NextRow": "Ask_Hometown",
+		"NpcEmote": "Shrug"
+	},
+	{
+		"Name": "Ask_Hometown",
+		"Speaker": "הראש",
+		"Line": "ואיפה אתה גר? איזה עיר, איזה שכונה?",
+		"InputType": "Text",
+		"ProfileField": "Hometown",
+		"Choices": [],
+		"NextRow": "Loyalty_Test",
+		"NpcEmote": "Sip"
+	},
+	{
+		"Name": "Loyalty_Test",
+		"Speaker": "הראש",
+		"Line": "{Hometown}, אה? טוב. שאלה אחת, ותחשוב לפני שאתה עונה: מה אתה מוכן לתת ל{Group}?",
+		"InputType": "Choice",
+		"ProfileField": "None",
+		"Choices": [
+			{ "Text": "כל שבת. בית וחוץ. גשם, שרב, לא משנה.", "NextRow": "Loyalty_Good", "GivesRole": "None", "ReputationDelta": 20, "ProfileValue": "" },
+			{ "Text": "באתי בשביל האווירה, נראה איך ילך.", "NextRow": "Loyalty_Weak", "GivesRole": "None", "ReputationDelta": -5, "ProfileValue": "" },
+			{ "Text": "בשביל הקבוצה אני מוכן להכל.", "NextRow": "Loyalty_Wild", "GivesRole": "None", "ReputationDelta": 10, "ProfileValue": "" }
+		],
+		"NextRow": "",
+		"NpcEmote": "LeanForward"
+	},
+	{
+		"Name": "Loyalty_Good",
+		"Speaker": "הראש",
+		"Line": "זאת התשובה. אנשים כמוך מחזיקים יציע.",
+		"InputType": "None",
+		"ProfileField": "None",
+		"Choices": [],
+		"NextRow": "Assign_Role",
+		"NpcEmote": "Nod"
+	},
+	{
+		"Name": "Loyalty_Weak",
+		"Speaker": "הראש",
+		"Line": "אווירה... פה זה לא מסיבה, אחי. אבל בסדר, נראה מה אתה שווה.",
+		"InputType": "None",
+		"ProfileField": "None",
+		"Choices": [],
+		"NextRow": "Assign_Role",
+		"NpcEmote": "Scoff"
+	},
+	{
+		"Name": "Loyalty_Wild",
+		"Speaker": "הראש",
+		"Line": "להכל? תזהר עם המילה הזאת. המשטרה אוהבת אנשים שמוכנים להכל.",
+		"InputType": "None",
+		"ProfileField": "None",
+		"Choices": [],
+		"NextRow": "Assign_Role",
+		"NpcEmote": "PointFinger"
+	},
+	{
+		"Name": "Assign_Role",
+		"Speaker": "הראש",
+		"Line": "כל אחד פה עושה משהו. אין פה אנשים שרק באים לראות. מה אתה יודע לעשות?",
+		"InputType": "Choice",
+		"ProfileField": "None",
+		"Choices": [
+			{ "Text": "תופים. יש לי קצב בדם.", "NextRow": "Role_Ack", "GivesRole": "Drums", "ReputationDelta": 5, "ProfileValue": "" },
+			{ "Text": "דגלים ובאנרים. אני יודע לצייר.", "NextRow": "Role_Ack", "GivesRole": "Flags", "ReputationDelta": 5, "ProfileValue": "" },
+			{ "Text": "לארגן את הצעדה ולהביא אנשים.", "NextRow": "Role_Ack", "GivesRole": "March", "ReputationDelta": 5, "ProfileValue": "" },
+			{ "Text": "גרפיטי. העיר תדע מי אנחנו.", "NextRow": "Role_Ack", "GivesRole": "Graffiti", "ReputationDelta": 5, "ProfileValue": "" },
+			{ "Text": "רשתות. אני אשרוף להם את האינסטגרם.", "NextRow": "Role_Ack", "GivesRole": "Social", "ReputationDelta": 5, "ProfileValue": "" }
+		],
+		"NextRow": "",
+		"NpcEmote": "CrossArms"
+	},
+	{
+		"Name": "Role_Ack",
+		"Speaker": "הראש",
+		"Line": "יופי. שבת, משחק בית. נפגשים פה בעשר בבוקר, משם צועדים ביחד. מי שמאחר לא קיים.",
+		"InputType": "None",
+		"ProfileField": "None",
+		"Choices": [],
+		"NextRow": "Outro",
+		"NpcEmote": "Nod"
+	},
+	{
+		"Name": "Outro",
+		"Speaker": "הראש",
+		"Line": "ו{Name}... מה שקורה ב{Bar} נשאר ב{Bar}. ברוך הבא ל{Group}.",
+		"InputType": "None",
+		"ProfileField": "None",
+		"Choices": [],
+		"NextRow": "",
+		"NpcEmote": "Handshake"
+	}
+]

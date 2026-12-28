@@ -1,0 +1,86 @@
+[
+	{
+		"Name": "maccabi_tlv",
+		"TeamName": "מכבי תל אביב",
+		"City": "תל אביב",
+		"Stadium": "בלומפילד",
+		"UltrasGroupName": "גדוד הצהוב",
+		"BarName": "בר הנמל",
+		"PrimaryColor": "(R=1.0,G=0.82,B=0.0,A=1.0)",
+		"SecondaryColor": "(R=0.0,G=0.18,B=0.55,A=1.0)",
+		"Rivals": [ "hapoel_tlv", "maccabi_haifa", "beitar_jlm", "hapoel_beersheva" ],
+		"DrumBPM": 124
+	},
+	{
+		"Name": "hapoel_tlv",
+		"TeamName": "הפועל תל אביב",
+		"City": "תל אביב",
+		"Stadium": "בלומפילד",
+		"UltrasGroupName": "חזית האדום",
+		"BarName": "הפאב ביפו",
+		"PrimaryColor": "(R=0.85,G=0.0,B=0.0,A=1.0)",
+		"SecondaryColor": "(R=1.0,G=1.0,B=1.0,A=1.0)",
+		"Rivals": [ "maccabi_tlv", "beitar_jlm" ],
+		"DrumBPM": 128
+	},
+	{
+		"Name": "beitar_jlm",
+		"TeamName": "בית\"ר ירושלים",
+		"City": "ירושלים",
+		"Stadium": "טדי",
+		"UltrasGroupName": "שבט הצהוב-שחור",
+		"BarName": "הבר בשוק",
+		"PrimaryColor": "(R=1.0,G=0.85,B=0.0,A=1.0)",
+		"SecondaryColor": "(R=0.02,G=0.02,B=0.02,A=1.0)",
+		"Rivals": [ "hapoel_jlm", "hapoel_tlv", "maccabi_tlv", "bnei_sakhnin" ],
+		"DrumBPM": 120
+	},
+	{
+		"Name": "maccabi_haifa",
+		"TeamName": "מכבי חיפה",
+		"City": "חיפה",
+		"Stadium": "סמי עופר",
+		"UltrasGroupName": "ירוקי הכרמל",
+		"BarName": "הבר בהדר",
+		"PrimaryColor": "(R=0.0,G=0.5,B=0.2,A=1.0)",
+		"SecondaryColor": "(R=1.0,G=1.0,B=1.0,A=1.0)",
+		"Rivals": [ "maccabi_tlv", "hapoel_beersheva" ],
+		"DrumBPM": 126
+	},
+	{
+		"Name": "hapoel_beersheva",
+		"TeamName": "הפועל באר שבע",
+		"City": "באר שבע",
+		"Stadium": "טרנר",
+		"UltrasGroupName": "מחנה הדרום",
+		"BarName": "הבר בעיר העתיקה",
+		"PrimaryColor": "(R=0.85,G=0.0,B=0.0,A=1.0)",
+		"SecondaryColor": "(R=1.0,G=1.0,B=1.0,A=1.0)",
+		"Rivals": [ "maccabi_haifa", "maccabi_tlv" ],
+		"DrumBPM": 130
+	},
+	{
+		"Name": "hapoel_jlm",
+		"TeamName": "הפועל ירושלים",
+		"City": "ירושלים",
+		"Stadium": "טדי",
+		"UltrasGroupName": "אדומי קטמון",
+		"BarName": "הבר בקטמונים",
+		"PrimaryColor": "(R=0.8,G=0.0,B=0.0,A=1.0)",
+		"SecondaryColor": "(R=0.02,G=0.02,B=0.02,A=1.0)",
+		"Rivals": [ "beitar_jlm" ],
+		"DrumBPM": 122
+	},
+	{
+		"Name": "bnei_sakhnin",
+		"TeamName": "בני סכנין",
+		"City": "סכנין",
+		"Stadium": "דוחה",
+		"UltrasGroupName": "גדוד הגליל",
+		"BarName": "בית הקפה במרכז",
+		"PrimaryColor": "(R=0.8,G=0.0,B=0.0,A=1.0)",
+		"SecondaryColor": "(R=1.0,G=1.0,B=1.0,A=1.0)",
+		"Rivals": [ "beitar_jlm" ],
+		"DrumBPM": 118
+	}
+]
